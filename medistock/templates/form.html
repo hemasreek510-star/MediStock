@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:520px;margin:auto">
+<h2>{{ 'Edit' if item else 'Add' }} medicine</h2>
+<form method="post" enctype="multipart/form-data">
+<label>Medicine name</label><input name="name" required value="{{ item.name if item else '' }}">
+<label>Batch number</label><input name="batch" required value="{{ item.batch if item else '' }}">
+<label>Quantity</label><input name="quantity" type="number" min="0" required value="{{ item.quantity if item else '' }}">
+<label>Low-stock threshold</label><input name="threshold" type="number" min="0" required value="{{ item.threshold if item else '' }}">
+<label>Expiry date</label><input name="expiry" type="date" required value="{{ item.expiry if item else '' }}">
+<label>Photo (optional, jpg/png/webp)</label><input name="photo" type="file" accept="image/*">
+<button class="btn">Save</button> <a class="btn gray" href="{{ url_for('dashboard') }}">Cancel</a>
+</form></div>{% endblock %}

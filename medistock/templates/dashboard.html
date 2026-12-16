@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% from "_art.html" import art %}
+
+{% block full_bleed %}
+<section class="scrolly-stage" id="scrolly-hero" data-frames-base="{{ url_for('static', filename='frames/') }}">
+  <div class="scrolly-sticky">
+    <canvas id="hero-canvas"></canvas>
+    <div class="scrolly-vignette"></div>
+
+    <div class="scrolly-overlays">
+      <!-- Beat 1: Initial Frame (0% - 32%) -->
+      <div class="beat beat-1 active" data-start="0" data-end="0.32">
+        <div class="glass-panel">
+          <div class="beat-badge">Hospital Inventory · Real-Time Cloud</div>
+          <h1>Smarter Stock,<b>Healthier Tomorrow</b></h1>
+          <p>Track medicines, batches, and expiry dates with automated low-stock protection.</p>
+          <div class="hero-actions">
+            <a class="btn glow" href="{{ url_for('add') }}">+ Add medicine</a>
+            <a class="btn glass-btn" href="#stock">Explore Inventory ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 2: Mid-Scroll Transition (35% - 68%) -->
+      <div class="beat beat-2" data-start="0.35" data-end="0.68">
+        <div class="glass-panel">
+          <div class="beat-badge">Automated Supply Chain</div>
+          <h2>Zero Stockouts,<b>Instant Alerts</b></h2>
+          <p>Every unit tracked from warehouse dispatch to hospital shelf with real-time threshold monitoring.</p>
+        </div>
+      </div>
+
+      <!-- Beat 3: Final Frames (71% - 100%) -->
+      <div class="beat beat-3" data-start="0.71" data-end="1.01">
+        <div class="glass-panel">
+          <div class="beat-badge">Hospital-Grade Delivery</div>
+          <h2>Ready for<b>Clinical Care</b></h2>
+          <p>{{ stats.total }} medicines monitored · {{ stats.low }} low-stock alerts active right now.</p>
+          <div class="hero-actions">
+            <a class="btn glow" href="#stock">Manage Shelf Stock</a>
+            <a class="btn glass-btn" href="{{ url_for('add') }}">+ Register Batch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" id="scroll-cue">
+      <div class="mouse"></div>
+      <span>Scroll to explore</span>
+    </div>
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const FRAME_COUNT = 61;
+  const stage = document.getElementById('scrolly-hero');
+  const canvas = document.getElementById('hero-canvas');
+  const header = document.getElementById('main-header');
+  const progressBar = document.getElementById('scroll-progress');
+  const scrollCue = document.getElementById('scroll-cue');
+  const beats = Array.from(document.querySelectorAll('.beat'));
+  if (!stage || !canvas) return;
+
+  const baseUrl = stage.dataset.framesBase;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const frames = new Array(FRAME_COUNT);
+  const loaded = new Array(FRAME_COUNT).fill(false);
+
+  let currentFrame = 0;
+  let targetFrame = 0;
+  let lastDrawnIndex = -1;
+  let rafId = null;
+
+  function frameUrl(index) {
+    const num = String(index + 1).padStart(3, '0');
+    return `${baseUrl}ezgif-frame-${num}.jpg`;
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = canvas.clientWidth || window.innerWidth;
+    const height = canvas.clientHeight || window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    lastDrawnIndex = -1;
+    drawFrame(Math.round(currentFrame));
+  }
+
+  function findNearestLoaded(index) {
+    if (loaded[index]) return index;
+    for (let offset = 1; offset < FRAME_COUNT; offset++) {
+      if (index - offset >= 0 && loaded[index - offset]) return index - offset;
+      if (index + offset < FRAME_COUNT && loaded[index + offset]) return index + offset;
+    }
+    return -1;
+  }
+
+  function drawFrame(index) {
+    const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
+    const readyIndex = findNearestLoaded(clamped);
+    if (readyIndex === -1 || readyIndex === lastDrawnIndex) return;
+
+    const img = frames[readyIndex];
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih || !cw || !ch) return;
+
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = (cw - dw) * 0.5;
+    const dy = (ch - dh) * 0.5;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, dx, dy, dw, dh);
+    lastDrawnIndex = readyIndex;
+  }
+
+  function getScrollProgress() {
+    const rect = stage.getBoundingClientRect();
+    const scrollableDistance = stage.offsetHeight - window.innerHeight;
+    if (scrollableDistance <= 0) return 0;
+    const scrolled = -rect.top;
+    return Math.max(0, Math.min(1, scrolled / scrollableDistance));
+  }
+
+  function updateUI(progress) {
+    // Update progress bar & scroll cue
+    if (progressBar) progressBar.style.width = `${(progress * 100).toFixed(1)}%`;
+    if (scrollCue) scrollCue.style.opacity = progress > 0.08 ? '0' : '1';
+
+    // Update dark glass navbar while inside the dark scrollytelling hero
+    const stageRect = stage.getBoundingClientRect();
+    if (header) {
+      if (stageRect.bottom > 70) {
+        header.classList.add('dark-nav');
+      } else {
+        header.classList.remove('dark-nav');
+      }
+    }
+
+    // Activate corresponding story beat
+    for (const beat of beats) {
+      const start = parseFloat(beat.dataset.start || '0');
+      const end = parseFloat(beat.dataset.end || '1');
+      if (progress >= start && progress <= end) {
+        beat.classList.add('active');
+      } else {
+        beat.classList.remove('active');
+      }
+    }
+  }
+
+  function tick() {
+    const diff = targetFrame - currentFrame;
+    if (Math.abs(diff) < 0.02) {
+      currentFrame = targetFrame;
+      drawFrame(Math.round(currentFrame));
+      rafId = null;
+      return;
+    }
+    currentFrame += diff * 0.35;
+    drawFrame(Math.round(currentFrame));
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function onScroll() {
+    const progress = getScrollProgress();
+    targetFrame = progress * (FRAME_COUNT - 1);
+    updateUI(progress);
+    if (rafId === null) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  // Preload all 61 frames
+  for (let i = 0; i < FRAME_COUNT; i++) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      loaded[i] = true;
+      if (i === Math.round(currentFrame) || lastDrawnIndex === -1) {
+        lastDrawnIndex = -1;
+        drawFrame(Math.round(currentFrame));
+      }
+    };
+    img.src = frameUrl(i);
+    frames[i] = img;
+  }
+
+  function syncToScroll() {
+    const progress = getScrollProgress();
+    targetFrame = progress * (FRAME_COUNT - 1);
+    currentFrame = targetFrame;
+    lastDrawnIndex = -1;
+    updateUI(progress);
+    drawFrame(Math.round(currentFrame));
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+  window.addEventListener('pageshow', syncToScroll, { passive: true });
+  syncToScroll();
+  resizeCanvas();
+})();
+</script>
+{% endblock %}
+
+{% block body %}
+<div class="marq"><div>{% for n in range(8) %}<span>✔ Real-time stock</span><span>🔔 Low-stock alerts</span><span>⏳ Expiry tracking</span><span>🔒 Secure access</span>{% endfor %}</div></div>
+<div class="stats">
+<div class="stat"><b>{{ stats.total }}</b><span>Total medicines</span></div>
+<div class="stat"><b>{{ stats.low }}</b><span>Low stock</span></div>
+<div class="stat"><b>{{ stats.expiring }}</b><span>Expiring in 30 days</span></div>
+<div class="stat"><b>{{ stats.expired }}</b><span>Expired</span></div></div>
+<h2>Our <b>Divisions</b></h2>
+<div class="divs"><a class="dv {{ 'on' if not sel }}" href="{{ url_for('dashboard', q=q or None) }}#stock"><i>🏥</i><span>All</span><small>{{ stats.total }} items</small></a>
+{% for n, ic, c in divs %}<a class="dv {{ 'on' if sel==n }}" href="{{ url_for('dashboard', cat=n, q=q or None) }}#stock"><i>{{ ic }}</i><span>{{ n }}</span><small>{{ c }} items</small></a>{% endfor %}</div>
+<h2 id="stock">Medicine <b>Inventory</b>{% if sel %} · {{ sel }}{% endif %}</h2>
+<form class="search" method="get" action="{{ url_for('dashboard') }}#stock"><input type="hidden" name="cat" value="{{ sel }}"><input name="q" value="{{ q }}" placeholder="Search name or batch"><button class="btn">Search</button></form>
+<div class="grid">
+{% for i in items %}{% set s = status(i) %}
+<div class="p" style="animation-delay:{{ loop.index0 * 0.04 }}s">
+<div class="ph" style="--c:hsl({{ hue(i.name) }} 70% 52%)"><span class="tag st {{ s }}">{{ {'ok':'In stock','low':'Low stock','expiring':'Expiring','expired':'Expired'}[s] }}</span>{% set src = ('uploads/' + i.photo) if i.photo else stock(i.name) %}{% if src %}<img src="{{ url_for('static', filename=src) }}" alt="{{ i.name }}" loading="lazy">{% elif default_img(i.name) %}<img src="{{ url_for('static', filename='meds/' + default_img(i.name)) }}" alt="{{ i.name }}">{% else %}{% set pk = pack(i.name) %}{{ art(kind(i.name), pk[0], pk[1]) }}{% endif %}</div>
+<div class="pb"><h3>{{ i.name }}</h3><div class="m">{{ label(i.name) }} · Batch {{ i.batch }}</div>
+<div class="bar {{ 'low' if s=='low' }}"><i style="width:{{ [100, (i.quantity*50/(i.threshold or 1))|int]|min }}%"></i></div>
+<div class="m"><b>{{ i.quantity }}</b> units · min {{ i.threshold }} · Exp {{ i.expiry }}</div>
+<div class="acts"><a class="btn gray sm" href="{{ url_for('edit', iid=i.item_id) }}">Edit</a>
+{% if session.role=='admin' %}<form method="post" action="{{ url_for('delete', iid=i.item_id) }}" onsubmit="return confirm('Delete this medicine?')"><button class="btn red sm">Delete</button></form>{% endif %}</div></div></div>
+{% else %}<div class="card">No medicines found.</div>{% endfor %}</div>
+<h2>Built on <b>Cloud Reliability</b></h2>
+<div class="why"><div><b>Real-time stock</b><span>Always know what is on the shelf.</span></div><div><b>Automatic alerts</b><span>SNS emails when stock drops below the limit.</span></div><div><b>Secure access</b><span>Hashed passwords and role-based control.</span></div><div><b>Scalable on AWS</b><span>EC2, DynamoDB, IAM and SNS.</span></div></div>
+<h2 id="faq">Frequently <b>Asked Questions</b></h2>
+<details><summary>How are low-stock alerts triggered?</summary><p>When a medicine's quantity falls below its threshold, an alert is sent (SNS email on AWS).</p></details>
+<details><summary>Who can delete records?</summary><p>Only admin users. Staff can add and edit.</p></details>
+<details><summary>Can I use it on my phone?</summary><p>Yes, the layout adapts to any screen size.</p></details>
+{% endblock %}

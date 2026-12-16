@@ -1,0 +1,193 @@
+{
+ "users": {
+  "admin": {
+   "username": "admin",
+   "password": "scrypt:32768:8:1$OR4JT09ClxSVCZJx$270384447ab16daba1bba788ea49f5c199178f95b1e7863bfb02126cca916c2d0a71282f3d56b9146d8fa4aba08957d0dd2c32ff49031a324d2b6555b94c8fd8",
+   "role": "admin"
+  },
+  "staff": {
+   "username": "staff",
+   "password": "scrypt:32768:8:1$slk21Jbu4Ero6uI3$4e2388f165bce913485450fcd226d8f4006c4eafa6f542cba860eb8f279ef69f412ac6b2c3cdcefb995926021c07e67a23a98608bacf03c211c832ece97157e4",
+   "role": "staff"
+  }
+ },
+ "items": {
+  "e5d13dc91c": {
+   "item_id": "e5d13dc91c",
+   "name": "Paracetamol 500mg",
+   "batch": "B9779",
+   "quantity": 12,
+   "threshold": 50,
+   "expiry": "2026-12-27"
+  },
+  "2c9063a278": {
+   "item_id": "2c9063a278",
+   "name": "Amoxicillin 250mg",
+   "batch": "B1614",
+   "quantity": 14,
+   "threshold": 20,
+   "expiry": "2027-03-15"
+  },
+  "b13de1ae04": {
+   "item_id": "b13de1ae04",
+   "name": "Ibuprofen 400mg",
+   "batch": "B2486",
+   "quantity": 16,
+   "threshold": 20,
+   "expiry": "2027-03-15"
+  },
+  "61a7bc7fc7": {
+   "item_id": "61a7bc7fc7",
+   "name": "Cetirizine 10mg",
+   "batch": "B2013",
+   "quantity": 10,
+   "threshold": 100,
+   "expiry": "2027-03-15"
+  },
+  "0ca15f39c6": {
+   "item_id": "0ca15f39c6",
+   "name": "Metformin 500mg",
+   "batch": "B5744",
+   "quantity": 9,
+   "threshold": 100,
+   "expiry": "2027-01-09"
+  },
+  "f6f7ecd3f9": {
+   "item_id": "f6f7ecd3f9",
+   "name": "Azithromycin 500mg",
+   "batch": "B3961",
+   "quantity": 21,
+   "threshold": 100,
+   "expiry": "2027-06-13"
+  },
+  "b817217217": {
+   "item_id": "b817217217",
+   "name": "Omeprazole 20mg",
+   "batch": "B1976",
+   "quantity": 9,
+   "threshold": 20,
+   "expiry": "2026-12-27"
+  },
+  "e6b829db2a": {
+   "item_id": "e6b829db2a",
+   "name": "Atorvastatin 10mg",
+   "batch": "B8628",
+   "quantity": 117,
+   "threshold": 30,
+   "expiry": "2027-12-15"
+  },
+  "e94af6558b": {
+   "item_id": "e94af6558b",
+   "name": "Amlodipine 5mg",
+   "batch": "B4999",
+   "quantity": 49,
+   "threshold": 100,
+   "expiry": "2027-01-09"
+  },
+  "786d867d46": {
+   "item_id": "786d867d46",
+   "name": "Insulin Glargine",
+   "batch": "B8353",
+   "quantity": 87,
+   "threshold": 20,
+   "expiry": "2027-12-15"
+  },
+  "f0ea20026d": {
+   "item_id": "f0ea20026d",
+   "name": "Salbutamol Inhaler",
+   "batch": "B3702",
+   "quantity": 41,
+   "threshold": 50,
+   "expiry": "2028-06-07"
+  },
+  "aadc8c4a3b": {
+   "item_id": "aadc8c4a3b",
+   "name": "Diclofenac Gel",
+   "batch": "B2271",
+   "quantity": 175,
+   "threshold": 50,
+   "expiry": "2026-11-25"
+  },
+  "7f924fdc18": {
+   "item_id": "7f924fdc18",
+   "name": "ORS Sachets",
+   "batch": "B8474",
+   "quantity": 227,
+   "threshold": 50,
+   "expiry": "2028-11-14"
+  },
+  "3219ea4ea2": {
+   "item_id": "3219ea4ea2",
+   "name": "Pantoprazole 40mg",
+   "batch": "B1994",
+   "quantity": 54,
+   "threshold": 20,
+   "expiry": "2026-12-27"
+  },
+  "3e3b206ca3": {
+   "item_id": "3e3b206ca3",
+   "name": "Vitamin D3 60K",
+   "batch": "B7320",
+   "quantity": 197,
+   "threshold": 50,
+   "expiry": "2027-06-13"
+  },
+  "fbc8ab2761": {
+   "item_id": "fbc8ab2761",
+   "name": "Ciprofloxacin 500mg",
+   "batch": "B2918",
+   "quantity": 168,
+   "threshold": 50,
+   "expiry": "2027-01-09"
+  },
+  "1c64baa77b": {
+   "item_id": "1c64baa77b",
+   "name": "Aspirin 75mg",
+   "batch": "B5056",
+   "quantity": 211,
+   "threshold": 100,
+   "expiry": "2027-01-09"
+  },
+  "eaa6b790b2": {
+   "item_id": "eaa6b790b2",
+   "name": "Losartan 50mg",
+   "batch": "B8359",
+   "quantity": 53,
+   "threshold": 100,
+   "expiry": "2027-01-09"
+  },
+  "1a361d0a95": {
+   "name": "Cough Syrup 100ml",
+   "batch": "B5561",
+   "quantity": 7,
+   "threshold": 100,
+   "expiry": "2028-06-07",
+   "item_id": "1a361d0a95",
+   "photo": ""
+  },
+  "90eca22fe5": {
+   "item_id": "90eca22fe5",
+   "name": "Amoxicillin Syrup",
+   "batch": "B3472",
+   "quantity": 449,
+   "threshold": 100,
+   "expiry": "2027-03-15"
+  },
+  "76d5736120": {
+   "item_id": "76d5736120",
+   "name": "Ceftriaxone Vial",
+   "batch": "B1197",
+   "quantity": 8,
+   "threshold": 20,
+   "expiry": "2027-03-15"
+  },
+  "0e27a863c1": {
+   "item_id": "0e27a863c1",
+   "name": "Vitamin B12 Injection",
+   "batch": "B1067",
+   "quantity": 193,
+   "threshold": 100,
+   "expiry": "2027-06-13"
+  }
+ }
+}

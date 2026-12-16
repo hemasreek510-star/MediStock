@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="hero" style="text-align:center">
+<small>MediStock</small><h1>Smarter Stock,<b>Healthier Tomorrow</b></h1>
+<div class="card" style="max-width:380px;margin:20px auto 0;text-align:left">
+<h2 style="margin-top:0">{{ 'Create account' if mode=='register' else 'Welcome back' }}</h2>
+<form method="post"><label>Username</label><input name="username" required>
+<label>Password</label><input name="password" type="password" required>
+<button class="btn" style="width:100%">{{ 'Register' if mode=='register' else 'Login' }}</button></form>
+<p style="color:var(--mut);font-size:.9rem">{% if mode=='login' %}New here? <a href="{{ url_for('register') }}">Register</a>{% else %}Have an account? <a href="{{ url_for('login') }}">Login</a>{% endif %}</p>
+</div></div>{% endblock %}
